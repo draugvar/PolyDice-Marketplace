@@ -36,4 +36,4 @@ All icons were rendered at 128×128 with the background layer removed and are em
 
 ## Mansions of Madness, HeroQuest and Descent
 
-These names, dice and symbols belong to their publishers, who have not endorsed this catalog. They are **not** covered by the repository's CC BY 4.0 license.
+The icons were drawn for PolyDice, inspired by the games' dice; Descent has none. The game names belong to their publishers and only say which game the dice are for: this catalog is not affiliated with or endorsed by them. Neither the names nor these icons are covered by the repository's CC BY 4.0 license.
