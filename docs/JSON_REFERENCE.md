@@ -6,7 +6,7 @@ A `.polydicegame` file is a JSON object describing one game: its dice, faces and
 
 | Field | Type | Required | Rules |
 |-------|------|----------|-------|
-| `id` | string | yes | `^[a-z0-9][a-z0-9-]{0,63}$` — 1–64 lowercase letters, digits or dashes, starting with a letter or digit. Must not be `generic` or any app built-in id (`mansions-of-madness`, `heroquest`). |
+| `id` | string | yes | `^[a-z0-9][a-z0-9-]{0,63}$` — 1–64 lowercase letters, digits or dashes, starting with a letter or digit. Must not be `generic`, which is built into the app. |
 | `name` | string | yes | Non-empty. Displayed on the game pill and in Settings. |
 | `shortName` | string | yes | Non-empty. Shown in compact contexts. |
 | `author` | string | no | Your GitHub username or credit line. |
@@ -16,7 +16,8 @@ A `.polydicegame` file is a JSON object describing one game: its dice, faces and
 | `dieShape` | object | no | See below. |
 | `dieColor` | object | no | `{ "r", "g", "b" }`, each 0–1. |
 | `accentColor` | object | no | Same format as `dieColor`. |
-| `faces` | array | yes (non-generic) | 1–12 faces. See below. |
+| `faces` | array | yes, unless `dice` is set | 1–12 faces. See below. |
+| `dice` | array | no | 1–12 different dice, for games like Descent. See below. |
 | `images` | object | no | Map of embedded base64 images. See below. |
 | `diceCount` | int | yes | 1–9. Default number of dice when the game is selected. |
 | `minDiceCount` | int | no | **Ignored by the current app** (kept for compatibility). |
@@ -49,6 +50,24 @@ Unknown fields are ignored — forward compatibility is free, but don't rely on 
 | `weight` | 1–1000. Relative probability of the face; equal weights = fair die. |
 | `symbol` | See below. |
 
+Rolls in the app's history store the position of the face. When you update a game, don't reorder its faces: change them in place or add new ones at the end.
+
+## `dice[]`
+
+For games with several different dice. The app shows a picker with each die's `shortName`. See `games/descent.polydicegame`.
+
+| Field | Rules |
+|-------|-------|
+| `id` | Unique within the file, non-empty. |
+| `name`, `shortName` | Non-empty. |
+| `dieColor`, `accentColor` | Required, same format as above. |
+| `faces` | 1–12 faces, as above. Each can also have `values`. |
+
+`values` draws amounts on the face instead of its symbol and adds them up in the result:
+`{ "range": 0–99, "hearts": 0–3, "surges": 0–1, "shields": 0–4, "miss": true/false }`, all optional. A face with shields shows only the shields, and a miss cancels range, hearts and surges.
+
+Needs an app version later than 1.6.0.
+
 ## `symbol`
 
 | Field | Rules |
@@ -61,7 +80,7 @@ Unknown fields are ignored — forward compatibility is free, but don't rely on 
 Symbol resolution by type:
 
 - **`sfSymbol`** — an [SF Symbols](https://developer.apple.com/sf-symbols/) name (e.g. `"plus"`, `"skull"`). The app verifies the symbol exists at import time. This is the cheapest and crispest option — prefer it when a suitable symbol exists.
-- **`image`** — a face image, resolved in this order: the `images` map in this file, then a file on disk, then the app's asset catalog. Use the embedded `images` map for self-contained games (below).
+- **`image`** — a face image, taken from the `images` map in this file (below).
 - **`builtin`** — only `"blank"` is available (an empty face).
 
 ## Embedded images (`images`)
@@ -86,9 +105,9 @@ Symbol resolution by type:
 ## Rules summary (as enforced at import)
 
 1. File ≤ 15 MB, must parse as JSON.
-2. `id` matches `^[a-z0-9][a-z0-9-]{0,63}$` and is not reserved (`generic` + app built-ins).
+2. `id` matches `^[a-z0-9][a-z0-9-]{0,63}$` and is not reserved (`generic`).
 3. `name`, `shortName` non-empty; `version` ≥ 1.
-4. Non-generic games: 1–12 `faces`; face `id`s unique; face `name`s non-empty.
+4. 1–12 `faces`, or `dice` with 1–12 faces each; face `id`s unique; face `name`s non-empty.
 5. `weight` 1–1000 per face.
 6. Symbol `name` ≤ 64 chars, no `/`, `\`, `..`.
 7. `sfSymbol` names must exist in the current SF Symbols set; `builtin` must be `"blank"`.

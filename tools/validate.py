@@ -16,11 +16,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 SCHEMA = 1
 DICE_TYPES = {"d3", "d4", "d6", "d8", "d10", "d12", "d20"}
-RESERVED_IDS = {"generic", "mansions-of-madness", "heroquest"}  # app built-ins
+RESERVED_IDS = {"generic"}  # app built-ins
 
 MAX_RAW_FILE_BYTES = 15 * 1024 * 1024
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_FACES = 12
+MAX_DICE = 12
+# The most a die face can draw.
+MAX_VALUES = {"range": 99, "hearts": 3, "surges": 1, "shields": 4}
 MAX_WEIGHT = 1000
 MAX_SYMBOL_NAME_LEN = 64
 
@@ -36,7 +39,7 @@ def err(msg: str) -> None:
     errors.append(msg)
 
 
-def check_game(path: Path, expected_id: str | None = None) -> None:
+def check_game(path: Path, expected_id: str | None = None, expected_version: int | None = None) -> None:
     tag = path.name
     raw = path.read_bytes()
     if len(raw) > MAX_RAW_FILE_BYTES:
@@ -80,6 +83,9 @@ def check_game(path: Path, expected_id: str | None = None) -> None:
     version = req("version", int)
     if version is not None and version < 1:
         err(f"{tag}: version must be >= 1 (found {version})")
+    # The app offers an update while the index is ahead of the file.
+    if version is not None and expected_version is not None and version != expected_version:
+        err(f"{tag}: index says version {expected_version} but the file has version {version}")
 
     if "isGeneric" not in game:
         err(f"{tag}: missing required field 'isGeneric'")
@@ -110,10 +116,43 @@ def check_game(path: Path, expected_id: str | None = None) -> None:
             if cr is not None and (not isinstance(cr, (int, float)) or not (0 <= cr <= 40)):
                 err(f"{tag}: dieShape.cornerRadius must be 0..40 (found {cr})")
 
-    # Colors -----------------------------------------------------------------
+    check_colors(tag, game, required=False)
+
+    # Faces / dice -----------------------------------------------------------
+    images = game.get("images") or {}
+    dice = game.get("dice")
+    if dice is None or game.get("faces"):
+        check_faces(tag, game.get("faces"), images, allow_values=False)
+    if dice is not None:
+        check_dice(tag, dice, images)
+
+    # Embedded images ------------------------------------------------------
+    if not isinstance(images, dict):
+        err(f"{tag}: 'images' must be an object")
+        images = {}
+    decoded = 0
+    for name, b64 in images.items():
+        it = f"{tag}: images['{name}']"
+        if not SAFE_NAME_RE.match(str(name)):
+            err(f"{it}: key must match {SAFE_NAME_RE.pattern}")
+            continue
+        try:
+            data = base64.b64decode(b64, validate=True)
+        except Exception:
+            err(f"{it}: not valid base64")
+            continue
+        if not (data[:4] == b"\x89PNG" or data[:2] == b"\xff\xd8"):
+            err(f"{it}: not a PNG or JPEG")
+            continue
+        decoded += len(data)
+    if decoded > MAX_IMAGE_BYTES:
+        err(f"{tag}: embedded images total {decoded} bytes; limit is {MAX_IMAGE_BYTES}")
+
+
+def check_colors(tag: str, obj: dict, required: bool) -> None:
     for field in ("dieColor", "accentColor"):
-        c = game.get(field)
-        if c is None:
+        c = obj.get(field)
+        if c is None and not required:
             continue
         if not isinstance(c, dict):
             err(f"{tag}: {field} must be an object")
@@ -123,8 +162,46 @@ def check_game(path: Path, expected_id: str | None = None) -> None:
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not (0 <= v <= 1):
                 err(f"{tag}: {field}.{ch} must be 0..1 (found {v})")
 
-    # Faces ------------------------------------------------------------------
-    faces = game.get("faces")
+
+def check_dice(tag: str, dice, images: dict) -> None:
+    """Checks a game made of several different dice, such as Descent."""
+    if not isinstance(dice, list) or not 1 <= len(dice) <= MAX_DICE:
+        err(f"{tag}: 'dice' must be an array of 1..{MAX_DICE} dice")
+        return
+    seen = set()
+    for i, die in enumerate(dice):
+        dt = f"{tag}: dice[{i}]"
+        if not isinstance(die, dict):
+            err(f"{dt}: must be an object")
+            continue
+        for key in ("id", "name", "shortName"):
+            v = die.get(key)
+            if not isinstance(v, str) or not v.strip():
+                err(f"{dt}: '{key}' must be a non-empty string")
+        did = die.get("id")
+        if isinstance(did, str):
+            if did in seen:
+                err(f"{dt}: duplicate die id '{did}'")
+            seen.add(did)
+        check_colors(dt, die, required=True)
+        check_faces(dt, die.get("faces"), images, allow_values=True)
+
+
+def check_values(ft: str, values, allowed: bool) -> None:
+    if not allowed:
+        err(f"{ft}: only the faces of 'dice' can have 'values'")
+    if not isinstance(values, dict):
+        err(f"{ft}: 'values' must be an object")
+        return
+    for key, limit in MAX_VALUES.items():
+        v = values.get(key, 0)
+        if not isinstance(v, int) or isinstance(v, bool) or not 0 <= v <= limit:
+            err(f"{ft}: values.{key} must be 0..{limit} (found {v})")
+    if not isinstance(values.get("miss", False), bool):
+        err(f"{ft}: values.miss must be true or false")
+
+
+def check_faces(tag: str, faces, images: dict, allow_values: bool) -> None:
     if not isinstance(faces, list) or not faces:
         err(f"{tag}: 'faces' must be a non-empty array")
         return
@@ -150,6 +227,9 @@ def check_game(path: Path, expected_id: str | None = None) -> None:
         if not isinstance(w, int) or isinstance(w, bool) or not (1 <= w <= MAX_WEIGHT):
             err(f"{ft}: weight must be 1..{MAX_WEIGHT} (found {w})")
 
+        if face.get("values") is not None:
+            check_values(ft, face["values"], allow_values)
+
         sym = face.get("symbol")
         if not isinstance(sym, dict):
             err(f"{ft}: 'symbol' must be an object")
@@ -170,29 +250,8 @@ def check_game(path: Path, expected_id: str | None = None) -> None:
             err(f"{ft}: builtin symbols only support 'blank' (found '{sname}')")
         if stype not in ("image", "sfSymbol", "builtin"):
             err(f"{ft}: symbol type '{stype}' must be image, sfSymbol or builtin")
-
-    # Embedded images ------------------------------------------------------
-    images = game.get("images") or {}
-    if not isinstance(images, dict):
-        err(f"{tag}: 'images' must be an object")
-        images = {}
-    decoded = 0
-    for name, b64 in images.items():
-        it = f"{tag}: images['{name}']"
-        if not SAFE_NAME_RE.match(str(name)):
-            err(f"{it}: key must match {SAFE_NAME_RE.pattern}")
-            continue
-        try:
-            data = base64.b64decode(b64, validate=True)
-        except Exception:
-            err(f"{it}: not valid base64")
-            continue
-        if not (data[:4] == b"\x89PNG" or data[:2] == b"\xff\xd8"):
-            err(f"{it}: not a PNG or JPEG")
-            continue
-        decoded += len(data)
-    if decoded > MAX_IMAGE_BYTES:
-        err(f"{tag}: embedded images total {decoded} bytes; limit is {MAX_IMAGE_BYTES}")
+        if stype == "image" and sname not in images:
+            err(f"{ft}: image '{sname}' is not in the file's 'images'")
 
 
 def check_index() -> list[dict]:
@@ -257,7 +316,7 @@ def main() -> int:
         if isinstance(f, str) and f and not f.startswith("/") and ".." not in f:
             p = ROOT / f
             if p.is_file():
-                check_game(p, expected_id=entry.get("id"))
+                check_game(p, expected_id=entry.get("id"), expected_version=entry.get("version"))
     check_examples()
 
     if errors:

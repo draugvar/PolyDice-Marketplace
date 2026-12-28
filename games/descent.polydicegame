@@ -1,0 +1,659 @@
+{
+  "id": "descent",
+  "name": "Descent",
+  "shortName": "Descent",
+  "author": "draugvar",
+  "version": 1,
+  "isGeneric": false,
+  "diceType": "d6",
+  "dieShape": {
+    "type": "roundedPolygon",
+    "sides": 4,
+    "rotation": 45,
+    "cornerRadius": 6
+  },
+  "dieColor": {
+    "r": 0.12,
+    "g": 0.29,
+    "b": 0.61
+  },
+  "accentColor": {
+    "r": 1.0,
+    "g": 1.0,
+    "b": 1.0
+  },
+  "dice": [
+    {
+      "id": "blue",
+      "name": "Blue Attack",
+      "shortName": "Blue",
+      "dieColor": {
+        "r": 0.12,
+        "g": 0.29,
+        "b": 0.61
+      },
+      "accentColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1
+      },
+      "faces": [
+        {
+          "id": "blue1",
+          "name": "Miss",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "miss": true
+          }
+        },
+        {
+          "id": "blue2",
+          "name": "2 range, 2 hearts, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 2,
+            "hearts": 2,
+            "surges": 1
+          }
+        },
+        {
+          "id": "blue3",
+          "name": "3 range, 2 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 3,
+            "hearts": 2
+          }
+        },
+        {
+          "id": "blue4",
+          "name": "4 range, 2 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 4,
+            "hearts": 2
+          }
+        },
+        {
+          "id": "blue5",
+          "name": "5 range, 1 heart",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 5,
+            "hearts": 1
+          }
+        },
+        {
+          "id": "blue6",
+          "name": "6 range, 1 heart, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 6,
+            "hearts": 1,
+            "surges": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "Red Power",
+      "shortName": "Red",
+      "dieColor": {
+        "r": 0.89,
+        "g": 0.11,
+        "b": 0.14
+      },
+      "accentColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1
+      },
+      "faces": [
+        {
+          "id": "red1",
+          "name": "1 heart",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 1
+          }
+        },
+        {
+          "id": "red2",
+          "name": "2 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 2
+          }
+        },
+        {
+          "id": "red3",
+          "name": "2 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 2
+          }
+        },
+        {
+          "id": "red4",
+          "name": "2 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 2
+          }
+        },
+        {
+          "id": "red5",
+          "name": "3 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 3
+          }
+        },
+        {
+          "id": "red6",
+          "name": "3 hearts, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 3,
+            "surges": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow Power",
+      "shortName": "Yellow",
+      "dieColor": {
+        "r": 0.95,
+        "g": 0.9,
+        "b": 0
+      },
+      "accentColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+      },
+      "faces": [
+        {
+          "id": "yellow1",
+          "name": "1 range, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 1,
+            "surges": 1
+          }
+        },
+        {
+          "id": "yellow2",
+          "name": "1 range, 1 heart",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 1,
+            "hearts": 1
+          }
+        },
+        {
+          "id": "yellow3",
+          "name": "2 range, 1 heart",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 2,
+            "hearts": 1
+          }
+        },
+        {
+          "id": "yellow4",
+          "name": "1 heart, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 1,
+            "surges": 1
+          }
+        },
+        {
+          "id": "yellow5",
+          "name": "2 hearts",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 2
+          }
+        },
+        {
+          "id": "yellow6",
+          "name": "2 hearts, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 2,
+            "surges": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "Green Power",
+      "shortName": "Green",
+      "dieColor": {
+        "r": 0.29,
+        "g": 0.9,
+        "b": 0
+      },
+      "accentColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+      },
+      "faces": [
+        {
+          "id": "green1",
+          "name": "1 heart",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 1
+          }
+        },
+        {
+          "id": "green2",
+          "name": "1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "surges": 1
+          }
+        },
+        {
+          "id": "green3",
+          "name": "1 range, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 1,
+            "surges": 1
+          }
+        },
+        {
+          "id": "green4",
+          "name": "1 range, 1 heart",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 1,
+            "hearts": 1
+          }
+        },
+        {
+          "id": "green5",
+          "name": "1 heart, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "hearts": 1,
+            "surges": 1
+          }
+        },
+        {
+          "id": "green6",
+          "name": "1 range, 1 heart, 1 surge",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "range": 1,
+            "hearts": 1,
+            "surges": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "brown",
+      "name": "Brown Defense",
+      "shortName": "Brown",
+      "dieColor": {
+        "r": 0.55,
+        "g": 0.29,
+        "b": 0.17
+      },
+      "accentColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1
+      },
+      "faces": [
+        {
+          "id": "brown1",
+          "name": "Blank",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {}
+        },
+        {
+          "id": "brown2",
+          "name": "Blank",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {}
+        },
+        {
+          "id": "brown3",
+          "name": "Blank",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {}
+        },
+        {
+          "id": "brown4",
+          "name": "1 shield",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 1
+          }
+        },
+        {
+          "id": "brown5",
+          "name": "1 shield",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 1
+          }
+        },
+        {
+          "id": "brown6",
+          "name": "2 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "gray",
+      "name": "Gray Defense",
+      "shortName": "Gray",
+      "dieColor": {
+        "r": 0.78,
+        "g": 0.78,
+        "b": 0.78
+      },
+      "accentColor": {
+        "r": 0,
+        "g": 0,
+        "b": 0
+      },
+      "faces": [
+        {
+          "id": "gray1",
+          "name": "Blank",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {}
+        },
+        {
+          "id": "gray2",
+          "name": "1 shield",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 1
+          }
+        },
+        {
+          "id": "gray3",
+          "name": "1 shield",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 1
+          }
+        },
+        {
+          "id": "gray4",
+          "name": "1 shield",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 1
+          }
+        },
+        {
+          "id": "gray5",
+          "name": "2 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 2
+          }
+        },
+        {
+          "id": "gray6",
+          "name": "3 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "name": "Black Defense",
+      "shortName": "Black",
+      "dieColor": {
+        "r": 0.07,
+        "g": 0.07,
+        "b": 0.07
+      },
+      "accentColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1
+      },
+      "faces": [
+        {
+          "id": "black1",
+          "name": "Blank",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {}
+        },
+        {
+          "id": "black2",
+          "name": "2 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 2
+          }
+        },
+        {
+          "id": "black3",
+          "name": "2 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 2
+          }
+        },
+        {
+          "id": "black4",
+          "name": "2 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 2
+          }
+        },
+        {
+          "id": "black5",
+          "name": "3 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 3
+          }
+        },
+        {
+          "id": "black6",
+          "name": "4 shields",
+          "weight": 1,
+          "symbol": {
+            "type": "builtin",
+            "name": "blank"
+          },
+          "values": {
+            "shields": 4
+          }
+        }
+      ]
+    }
+  ],
+  "diceCount": 2
+}

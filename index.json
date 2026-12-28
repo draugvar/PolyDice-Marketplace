@@ -2,6 +2,15 @@
   "schema": 1,
   "games": [
     {
+      "id": "descent",
+      "name": "Descent",
+      "shortName": "Descent",
+      "author": "draugvar",
+      "description": "The seven dice of Descent: Journeys in the Dark (Second Edition), with range, hearts, surges and shields.",
+      "version": 1,
+      "file": "games/descent.polydicegame"
+    },
+    {
       "id": "dungeon-combat-die",
       "name": "Dungeon Combat Die",
       "shortName": "Combat",
@@ -36,6 +45,24 @@
       "description": "Six original geometric rune glyphs embedded as base64 images; shows the embedded-image workflow.",
       "version": 1,
       "file": "games/geometric-runes.polydicegame"
+    },
+    {
+      "id": "heroquest",
+      "name": "HeroQuest",
+      "shortName": "HeroQuest",
+      "author": "draugvar",
+      "description": "Combat dice with skulls, hero shields and monster shields, for HeroQuest.",
+      "version": 1,
+      "file": "games/heroquest.polydicegame"
+    },
+    {
+      "id": "mansions-of-madness",
+      "name": "Mansions of Madness",
+      "shortName": "Mansions",
+      "author": "draugvar",
+      "description": "Red eight-sided dice with Elder Sign, Clue and blank faces, for Mansions of Madness (Second Edition).",
+      "version": 1,
+      "file": "games/mansions-of-madness.polydicegame"
     },
     {
       "id": "playtest-dice",
