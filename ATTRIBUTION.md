@@ -33,3 +33,7 @@ Dice face icons in the games below come from [game-icons.net](https://game-icons
 | Dynamite (6) | [dynamite](https://game-icons.net/1x1/delapouite/dynamite.html) | Delapouite |
 
 All icons were rendered at 128×128 with the background layer removed and are embedded in the game files as base64 PNG. The icons are used unmodified except for background removal.
+
+## Mansions of Madness, HeroQuest and Descent
+
+The icons were drawn for PolyDice, inspired by the games' dice; Descent has none. The game names belong to their publishers and only say which game the dice are for: this catalog is not affiliated with or endorsed by them. Neither the names nor these icons are covered by the repository's CC BY 4.0 license.
