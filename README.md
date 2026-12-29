@@ -1,6 +1,6 @@
 # PolyDice Marketplace
 
-The community game catalog for [PolyDice](https://github.com/draugvar/PolyDice), a minimalist iOS dice roller for board games.
+The community game catalog for [PolyDice](https://apps.apple.com/app/id6762081175), a minimalist iOS dice roller for board games.
 
 PolyDice users can open **Settings → Browse marketplace** inside the app and install any game listed here with one tap. Every download goes through the app's import validation, so a game that passes this repo's checks installs cleanly.
 

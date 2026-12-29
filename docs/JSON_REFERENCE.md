@@ -1,6 +1,6 @@
 # PolyDice Game JSON Reference
 
-A `.polydicegame` file is a JSON object describing one game: its dice, faces and artwork. The app (source of truth: `GameDefinitionValidator` in the PolyDice repo) enforces every rule below at import time — a file that violates any of them is rejected with an error naming the field.
+A `.polydicegame` file is a JSON object describing one game: its dice, faces and artwork. The app, which is the source of truth, enforces every rule below at import time — a file that violates any of them is rejected with an error naming the field.
 
 ## Top-level fields
 
